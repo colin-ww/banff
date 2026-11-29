@@ -2,16 +2,11 @@
 
 R interface to [Banff](https://github.com/StatCan/gensol-banff), software developed at Statistics Canada for statistical data editing and imputation.
 
-> **Status: initial prototype.** Not an official Statistics Canada product. It was fully written and tested by an LLM (Claude Code), as an initial prototype and feasibility exercise. It still needs to be critically reviewed and tested by a human.
+> **Status: initial prototype.** Not an official Statistics Canada product. It was fully written and tested by an LLM (Claude Code), as an initial prototype and feasibility exercise. I have begun reviewing and testing it but more work is needed.
 
-How it works: It calls the same C libraries as the official [Python `banff`](https://github.com/StatCan/gensol-banff) package, directly from R (no Python/reticulate).
+How it works: It calls the same C libraries as the official [Python `banff`](https://github.com/StatCan/gensol-banff) package, directly from R using Arrow's C interface. Alternatively, it can be run through Python banff via reticulate.
 
 Validation: output is identical to Python banff on all sample programs (all 9 procedures). See [tests/](tests/).
-
-
-
-
-- [Speed](bench/) is on par with Python banff and 2–10× faster than calling Python banff from R via reticulate. The C log shows up in RStudio.
 
 
 ## Install (prototype)
@@ -19,18 +14,20 @@ Validation: output is identical to Python banff on all sample programs (all 9 pr
 ```r
 pak::pak("colin-ww/r-banff")
 
+# if Python banff is already installed, point to it;
 
 
-# needs a C compiler (tiny shim); The Zone's images have gcc
-# pak::pak("git::https://github.com/colin-ww/r-banff.git")         # tested
-# GitLab mirror: pak::pak("git::https://<gitlab-host>/<group>/r-banff.git")
+# without Python banff:
 
-# The Zone: nothing more to do. The image's pip-installed banff 3.2.0 is found automatically.
-# Elsewhere, once (official Banff 3.2.0 C libraries, sha256-pinned, no Python needed):
-banff::banff_install_binaries()
-# other sources: banff_install_binaries(wheel = "<path-or-url>.whl"); Artifactory/PyPI via `index =`
+# if your system (ie Windows) does not have a C compiler, install one:
+install.packages("RTools")
+
+banff_install_binaries(wheel = how to install from pypi plz!)
+
+# Optional, for using alternate Python/reticulate mode:
+system2("pip", "install banff")
+install.packages("reticulate")
 ```
-
 
 ## Use
 
@@ -50,6 +47,18 @@ res$log          # C log, also echoed via message() unless options(banff::banff.
   `deterministic`, `donorimp`, `estimator`, `prorate`, `massimp`.
 - Arguments and docs mirror Python (`?donorimp`). Upstream guides: <https://statcan.github.io/gensol-banff/>.
 - Vectors are fine: `edits = c("Q1 >= 0", "Q2 >= 0")`, `by = c("PROV", "NAICS")`.
+
+
+## Performance
+
+- Speed is on par with Python banff and 2–10× faster than calling Python banff from R via reticulate (see [bench/](bench/). The C log shows up in RStudio.
+
+
+## Development
+
+generation explain briefly
+
+how.many lines r code and now many of those docs.vs actual functioning?
 
 
 ## Design docs
@@ -83,5 +92,5 @@ Rscript bench/make_data.R && python bench/bench_python.py && Rscript bench/bench
 
 ## License
 
-GPLv3, same as Banff.
+GPLv3, same as Python banff.
 
