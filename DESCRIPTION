@@ -2,12 +2,13 @@ Package: banff
 Title: R Interface to the 'Banff' Statistical Data Editing Procedures
 Version: 0.0.0.9000
 Authors@R: person("Colin", "Weaver", email = "colingweaver@gmail.com", role = c("aut", "cre"))
-Description: Calls the nine 'Banff' procedures (Statistics Canada) for statistical data
-    editing and imputation (verifyedits, editstats, outlier, errorloc, deterministic,
-    donorimp, estimator, prorate, massimp) from R. By default calls the official Banff C
-    libraries directly via the Arrow C data interface (no Python needed); can also go
-    through the Python 'banff' package with 'reticulate'.
-License: GPL (>= 3)
+Description: Includes the nine 'Banff' procedures (Statistics Canada) for statistical data
+    editing and imputation: verifyedits, editstats, outlier, errorloc, deterministic,
+    donorimp, estimator, prorate, and massimp. How: It calls the official Banff C
+    libraries directly via the Arrow C data interface (no Python needed). Alternatively, it can also go
+    through the official Python 'banff' package using 'reticulate'. (Python 'banff':
+    https://github.com/StatCan/gensol-banff)
+License: GPLv3
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Depends: R (>= 4.1)
