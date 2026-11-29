@@ -4,7 +4,7 @@ R interface to [Banff](https://github.com/StatCan/gensol-banff), software develo
 
 > **Status: initial prototype.** Not an official Statistics Canada product. It was fully written and tested by an LLM (Claude Code), as an initial prototype and feasibility exercise. I have begun reviewing and testing it but more work is needed.
 
-How it works: It calls the same C libraries as the official [Python `banff`](https://github.com/StatCan/gensol-banff) package, directly from R using Arrow's C interface. Alternatively, it can be run through Python banff via reticulate.
+How it works: It calls the same C libraries as the official [Python `banff`](https://github.com/StatCan/gensol-banff) package, directly from R using Arrow's C interface. Alternatively, it can be run through Python banff using `reticulate`.
 
 Validation: output is identical to Python banff on all sample programs (all 9 procedures). See [tests/](tests/).
 
@@ -41,9 +41,14 @@ res              # <banff_result: donorimp> + dims of each output
 res$outdata      # tibbles, same names as Python (`banff_call.outdata`)
 res$outstatus
 res$log          # C log, also echoed via message() unless options(banff::banff.quiet = TRUE)
+
+Alternatively, via Python banff/reticulate:
+banff <- reticulate::some command()
+res <- indata |>
+  banff$donorimp(...
 ```
 
-- All 9 procedures are available, under Python's names and aliases: `verifyedits`, `editstats`, `outlier`, `errorloc`,
+- All 9 procedures are available, same names (and aliases) as Python banff: `verifyedits`, `editstats`, `outlier`, `errorloc`,
   `deterministic`, `donorimp`, `estimator`, `prorate`, `massimp`.
 - Arguments and docs mirror Python (`?donorimp`). Upstream guides: <https://statcan.github.io/gensol-banff/>.
 - Vectors are fine: `edits = c("Q1 >= 0", "Q2 >= 0")`, `by = c("PROV", "NAICS")`.
