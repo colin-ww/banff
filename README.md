@@ -1,17 +1,16 @@
 # banff (R)
 
-R interface to [Banff](https://github.com/StatCan/gensol-banff), software developed at Statistics Canada for data editing and imputation.
+R interface to [Banff](https://github.com/StatCan/gensol-banff), software developed at Statistics Canada for statistical data editing and imputation.
 
-> **Status: very initial and untested prototype.** Not an official Statistics Canada product. It was written and tested by an LLM (Claude Code), as an initial prototype and feasibility exercise. It still needs to be critically reviewed and tested by a human.
+> **Status: initial prototype.** Not an official Statistics Canada product. It was fully written and tested by an LLM (Claude Code), as an initial prototype and feasibility exercise. It still needs to be critically reviewed and tested by a human.
 
 How it works: It calls the same C libraries as the official [Python `banff`](https://github.com/StatCan/gensol-banff) package, directly from R (no Python/reticulate).
 
 Validation: output is identical to Python banff on all sample programs (all 9 procedures). See [tests/](tests/).
 
-its tests?
 
 
-- Install is ~30 MB, against ~340 MB for a Python banff environment.
+
 - [Speed](bench/) is on par with Python banff and 2–10× faster than calling Python banff from R via reticulate. The C log shows up in RStudio.
 
 
@@ -84,5 +83,5 @@ Rscript bench/make_data.R && python bench/bench_python.py && Rscript bench/bench
 
 ## License
 
-GPL (>= 3), same as Banff.
+GPLv3, same as Banff.
 
